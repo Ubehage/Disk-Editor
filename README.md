@@ -1,4 +1,4 @@
-# DiskEditor (1.0.0)
+# DiskEditor (1.0.1)
 
 A small, **portable** editor for Windows: it shows disks, volumes and files byte by byte, in hex and
 as text, explains the partition tables and the FAT and exFAT file systems it finds, and can change bytes and
@@ -108,6 +108,9 @@ Windows, unusable. Save the sectors to a file before you change them (Ctrl+Shift
 ---
 
 ## Recent changes
+
+(1.0.1):
+- The question windows (write confirmations and warnings) now show DiskEditor's icon instead of the default one.
 
 (1.0.0):
 - First release.
