@@ -1,6 +1,6 @@
 # DiskEditor (1.0.0)
 
-A small, **portable** sector editor for Windows: it shows disks, volumes and files byte by byte, in hex and
+A small, **portable** editor for Windows: it shows disks, volumes and files byte by byte, in hex and
 as text, explains the partition tables and the FAT and exFAT file systems it finds, and can change bytes and
 write them back.  
 DiskEditor is careful by design: it opens everything read-only, writes only after you have seen and
