@@ -57,6 +57,7 @@ Global Const COLOR_OUTLINE_LIGHT As Long = 7368816          '#707070  bar edges,
 Private Const FORMAT_MESSAGE_FROM_SYSTEM As Long = &H1000
 Private Const FORMAT_MESSAGE_IGNORE_INSERTS As Long = &H200
 Private Declare Function FormatMessageW Lib "kernel32" (ByVal dwFlags As Long, ByVal lpSource As Long, ByVal dwMessageId As Long, ByVal dwLanguageId As Long, ByVal lpBuffer As Long, ByVal nSize As Long, ByVal Arguments As Long) As Long
+Private Declare Function LoadLibrary Lib "kernel32" Alias "LoadLibraryA" (ByVal lpLibFileName As String) As Long
 
 Global ChangedByCode As Boolean  'A control's value is set by code: the controls raise no Click for it.
 
@@ -64,6 +65,9 @@ Global IsRunningInIDE As Boolean
 
 Sub Main()
   IsRunningInIDE = IsInIDE()
+  'The common-controls standard of every PowerTool (VB6.md): keep comctl32.dll loaded until the process ends,
+  'so that it cannot unload while the windows still use it when the program closes. Never freed.
+  Call LoadLibrary("comctl32.dll")
   Call InitCommonControls
   Load frmMain
   frmMain.SetForm
